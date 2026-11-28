@@ -32,7 +32,7 @@
     .inp{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(223,188,116,.3);background:#1C1916;color:#fff;font:inherit;margin-bottom:10px}
   </style>
   <style id="meem-mobile-fit">
-  /* Universal Full-Screen Mobile & Cross-Device Responsive Scaling */
+  /* Universal Full-Screen Mobile & Cross-Device Responsive Scaling (v20261128f) */
   html, body {
     width: 100%;
     max-width: 100vw;
@@ -43,18 +43,17 @@
 
   /* Responsive Full-Screen Mobile (phones & phablets up to 640px) */
   @media (max-width: 640px) {
-    body {
-      padding: 10px 8px 36px !important;
-    }
+    body { padding: 10px 8px 36px !important; }
     body:has(.story-frame), body:has(.reel-frame), body:has(.cascade-frame),
     body:has(.video-hero), body:has(.reel-box), body:has(.poster) {
       padding: 0 !important;
     }
 
-    /* Fill full mobile width cleanly — never shrink to a tiny centered box */
+    /* Main containers fill full phone width cleanly */
     .page-wrap, .invitation-shell, .editorial-wrap, .container, .wrap, .shell, .main,
     .watch-wrap, .card-wrap, .card-shell, .invite-shell, .stage, .accordion,
-    .flip-wrap, .below, .arch-wrap, .glass-shell, .gala, .tile-frame, .body {
+    .flip-wrap, .below, .arch-wrap, .glass-shell, .gala, .tile-frame, .body,
+    .letter-stage, .pocket-wrap, .gatefold-wrap, .envelope-box {
       width: 100% !important;
       max-width: 100% !important;
       margin-left: auto !important;
@@ -73,11 +72,16 @@
       padding-right: 6px !important;
     }
 
-    /* Inner cards & sections: balanced breathing room */
-    .arch-header, .watercolor-hero {
-      padding: 32px 18px 24px !important;
-      min-height: auto !important;
+    /* Full-presence Opening Cover Cards (never tiny in the middle of the screen) */
+    .cover-frame, .cover-arch, .cover-card, .passport-book, .pearl-medallion-card,
+    .vellum-center, .arch-outline, .ticket, .folded-edition, .cover-polaroid,
+    .spot, #shutter-wrap .medallion {
+      width: min(92vw, 440px) !important;
+      max-width: 92vw !important;
     }
+
+    /* Inner cards & sections */
+    .arch-header, .watercolor-hero { padding: 32px 18px 24px !important; min-height: auto !important; }
     .section-block { padding: 24px 16px !important; }
     .card, .glass, .glass-card, .details-card, .hero-card, .venue-card, .panel {
       padding: 20px 16px !important;
@@ -95,7 +99,7 @@
     }
     .bifold-card .card-inner, .card-cover { padding: 28px 18px !important; }
 
-    /* Liquid Glass Arches & Peony (60, 61, 62, 65): full-screen presence on mobile */
+    /* Liquid Glass Arches & Peony (60, 61, 62, 65): full-screen mobile presence */
     .glass-arch, .floral-glass-arch, .mihrab-card {
       width: 100% !important;
       max-width: 100% !important;
@@ -154,8 +158,8 @@
     .sec-title, .quote-text { font-size: clamp(22px, 6vw, 28px) !important; }
     .verse, .ayah, .month-poem { font-size: clamp(15px, 4.2vw, 18px) !important; line-height: 1.78 !important; }
 
-    /* Well-Proportioned Interactive Elements */
-    .royal-seal, .wax-seal, .medallion, .wax-crystal, .pearl-medallion, .flow-orb {
+    /* Well-Proportioned Seals & Interactive Elements (scoped so card medallions stay full-size!) */
+    .royal-seal, .wax-seal, .seal-gate .medallion, .wax-crystal, .mihrab-seal .pearl-medallion, .flow-orb {
       width: clamp(86px, 24vw, 108px) !important;
       height: clamp(86px, 24vw, 108px) !important;
     }
@@ -229,7 +233,7 @@
       <div id="rsvp-res" style="display:none;margin-top:10px;"></div>
     </div>
   </main>
-  <script src="../assets/shared.js"></script>
+  <script src="../assets/shared.js?v=20261128f"></script>
   <script>
     const EVENT_INFO = { title: 'Karim & Nour Wedding Reel', start: '2027-10-29T17:30:00Z', end: '2027-10-29T23:00:00Z', location: 'Cairo Marriott Hotel, Zamalek' };
     const slides = Array.from(document.querySelectorAll('.slide'));

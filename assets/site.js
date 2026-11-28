@@ -20,11 +20,14 @@
 
   const wa = (msg) => `https://wa.me/${S.WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
+  const BUILD_VER = '20261128f';
+
   function buildUrl(file, extra, clean) {
     extra = extra || {};
     const q = new URLSearchParams();
     ['groom', 'bride', 'couple', 'venue', 'date', 'guest', 'table', 'theme', 'photo', 'lang', 'song', 'songsrc'].forEach((k) => extra[k] && q.set(k, extra[k]));
     if (clean) q.set('clean', '1');
+    q.set('v', BUILD_VER);
     const s = q.toString();
     return s ? `${file}?${s}` : file;
   }
