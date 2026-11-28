@@ -18,9 +18,94 @@
   document.documentElement.dataset.theme = effectiveTheme;
   if (typeof localStorage !== 'undefined') localStorage.setItem('meem_site_theme', effectiveTheme);
 
+  const BUILD_VER = '20261128h';
+  const PUBLIC_BASE = 'https://meem-invitations.onrender.com';
   const wa = (msg) => `https://wa.me/${S.WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
-  const BUILD_VER = '20261128f';
+  function generalInquiryMsg() {
+    return [
+      '✨ *MEEM • ميم للدعوات الرقمية* ✨',
+      'أهلاً بيكم 🤍 حابين نعرف تفاصيل وأسعار الدعوات التفاعلية والإضافات:',
+      '',
+      '💍 *نوع المناسبة:* ',
+      '📅 *التاريخ المتوقع:* ',
+      '📍 *القاعة / المحافظة:* ',
+      '🎨 *التصميم المفضل (إن وُجد):* '
+    ].join('\n');
+  }
+
+  function orderMessage(opts) {
+    opts = opts || {};
+    const s = opts.sample || (opts.num ? S.SAMPLES.find((x) => x.num === opts.num) : null);
+    const catObj = s ? (S.CATEGORIES || []).find((c) => c.id === s.cat) : null;
+    const catLabel = catObj ? `${catObj.short || catObj.title} · ${catObj.ar || ''}` : (s && s.moodboard ? s.moodboard.collection : '');
+
+    if (opts.source === 'builder') {
+      const items = Array.isArray(opts.items) && opts.items.length ? opts.items : ['Interactive Digital Invitation · الدعوة الرقمية التفاعلية'];
+      const lines = [
+        '✨ *طلب مخصص (الدعوة والإضافات) — MEEM • ميم* ✨',
+        '━━━━━━━━━━━━━━━━━━━━',
+        `💍 *المناسبة:* ${opts.occasion || 'Wedding · حفل زفاف'}`
+      ];
+      if (opts.hasInvite !== false) {
+        lines.push(`🎨 *التصميم المفضل:* ${opts.designLabel || 'سأختار معكم · Help me choose'}${catLabel ? ` (${catObj ? catObj.short : ''})` : ''}`);
+      }
+      lines.push(`👫 *العروسين:* ${opts.couple || '—'}`);
+      lines.push(`📅 *التاريخ:* ${opts.date || 'لم يُحدد بعد'}`);
+      lines.push(`📍 *القاعة / المحافظة:* ${opts.venue || '—'}`);
+      if (opts.lang) lines.push(`🌐 *اللغة المطلوبة:* ${opts.lang}`);
+      if (opts.notes) lines.push(`📝 *ملاحظات:* ${opts.notes}`);
+      lines.push('');
+      lines.push(`💎 *البنود المختارة (${items.length}):*`);
+      items.forEach((it) => lines.push(`✓ ${it}`));
+      lines.push('━━━━━━━━━━━━━━━━━━━━');
+      lines.push('برجاء إرسال التكلفة الإجمالية وخطوات التنفيذ 🤍');
+      return lines.join('\n');
+    }
+
+    if (opts.source === 'studio' && s) {
+      const previewLink = `${PUBLIC_BASE}/${buildUrl(s.file, opts.extra || {})}`;
+      const lines = [
+        '✨ *طلب تصميم من الاستوديو التفاعلي — MEEM • ميم* ✨',
+        '━━━━━━━━━━━━━━━━━━━━',
+        `🎨 *التصميم:* #${s.num} — ${s.title}`,
+        catLabel ? `📂 *القسم:* ${catLabel}` : '',
+        `👫 *العروسين:* ${opts.couple || '—'}`,
+        `📅 *تاريخ الحفل:* ${opts.date || 'لم يُحدد بعد'}`,
+        `📍 *القاعة / المكان:* ${opts.venue || '—'}`,
+        opts.themeLabel ? `✨ *تخصيص الألوان:* ${opts.themeLabel}` : '',
+        opts.songLabel ? `🎵 *الأغنية المختارة:* ${opts.songLabel}` : '',
+        opts.table ? `🎫 *رقم الطاولة:* ${opts.table}` : '',
+        opts.hasPhoto ? `📸 *صورة العروسين / القاعة:* نعم (مطلوب إضافتها للدعوة)` : '',
+        '',
+        '🔗 *رابط المعاينة ببياناتنا:*',
+        previewLink,
+        '━━━━━━━━━━━━━━━━━━━━',
+        'برجاء إرسال تفاصيل الأسعار والإضافات المتاحة 🤍'
+      ].filter((l, idx, arr) => l !== '' || arr[idx - 1] !== '');
+      return lines.join('\n');
+    }
+
+    if (s) {
+      const previewLink = `${PUBLIC_BASE}/${s.file}`;
+      return [
+        '✨ *طلب حجز تصميم — MEEM • ميم* ✨',
+        '━━━━━━━━━━━━━━━━━━━━',
+        `🎨 *التصميم المختار:* #${s.num} — ${s.title}`,
+        catLabel ? `📂 *القسم:* ${catLabel}` : null,
+        `🔗 *معاينة التصميم:* ${previewLink}`,
+        '━━━━━━━━━━━━━━━━━━━━',
+        `💍 *نوع المناسبة:* `,
+        `👫 *أسماء العروسين:* ${opts.couple || ''}`,
+        `📅 *تاريخ الحفل:* `,
+        `📍 *القاعة / المحافظة:* `,
+        '',
+        'برجاء إرسال تفاصيل الأسعار والإضافات المتاحة 🤍'
+      ].filter((x) => x !== null).join('\n');
+    }
+
+    return generalInquiryMsg();
+  }
 
   function buildUrl(file, extra, clean) {
     extra = extra || {};
@@ -107,7 +192,7 @@
             (active === 'personalise.html' && id === 'try-it-live');
           return `<a class="link${isActive ? ' active' : ''}" data-section="${id}" href="${h}">${t}</a>`;
         }).join('')}
-        <a class="btn btn-gold btn-pill" href="${wa('Hello MEEM! I would like to order a digital invitation.')}" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-gold btn-pill" href="${wa(generalInquiryMsg())}" target="_blank" rel="noopener">WhatsApp</a>
       </nav></div>`;
     document.body.prepend(header);
 
@@ -122,7 +207,7 @@
         <p class="muted" style="font-size:13px;max-width:300px">${B.tagline}</p>
       </div>
       <div><h4>Explore</h4><a href="${prefix}#designs">Collections</a><a href="${prefix}#try-it-live">Try it live</a><a href="${prefix}#journey">Add-Ons &amp; Customise</a></div>
-      <div><h4>Contact</h4><a href="${wa('Hello!')}" target="_blank" rel="noopener">WhatsApp: 01024190741</a><a href="#">Instagram ${B.handle}</a><a href="#">TikTok</a></div>
+      <div><h4>Contact</h4><a href="${wa(generalInquiryMsg())}" target="_blank" rel="noopener">WhatsApp: 01024190741</a><a href="#">Instagram ${B.handle}</a><a href="#">TikTok</a></div>
     </div><div class="foot-bottom"><span>© ${new Date().getFullYear()} ${B.name} — Online Worldwide</span><span>Digital Wedding &amp; Celebration Invitations</span></div></div>`;
     document.body.appendChild(footer);
 
@@ -263,7 +348,7 @@
     document.getElementById('modalFull').href = buildUrl(s.file, extra);
     const maBtn = document.getElementById('modalAddonsBtn');
     if (maBtn) maBtn.onclick = () => pickWithAddons(s.num);
-    document.getElementById('modalWa').href = wa(`Hello! I love design #${s.num} (${s.title})${extra && extra.couple ? ' for ' + extra.couple : ''}.`);
+    document.getElementById('modalWa').href = wa(orderMessage({ sample: s, couple: extra && extra.couple }));
     document.getElementById('preview-modal').classList.add('is-open');
   }
 
@@ -278,5 +363,5 @@
     document.documentElement.dataset.theme = themeId;
   }
 
-  window.Shell = { init: injectShell, cardMarkup, preview, buildUrl, wa, setLogo, setTheme, tryDesign, pickWithAddons };
+  window.Shell = { init: injectShell, cardMarkup, preview, buildUrl, wa, orderMessage, generalInquiryMsg, setLogo, setTheme, tryDesign, pickWithAddons };
 })();

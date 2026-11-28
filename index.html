@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/logos/meem-logo-320.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261128f">
+<link rel="stylesheet" href="assets/site.css?v=20261128h">
 <style>
   /* ===== 1. DAYLIGHT PEARL HERO PAVILION ===== */
   .hero { padding: 20px 0 18px; }
@@ -1062,47 +1062,55 @@
               <div class="field">
                 <label for="bEvent">Celebration Type · نوع المناسبة</label>
                 <select id="bEvent">
-                  <option value="Wedding · فرح">Wedding · حفل زفاف</option>
-                  <option value="Katb Ketab · كتب كتاب">Katb Ketab · عقد قران</option>
+                  <option value="Wedding · حفل زفاف">Wedding · حفل زفاف</option>
+                  <option value="Katb Ketab · عقد قران">Katb Ketab · عقد قران</option>
                   <option value="Engagement · خطوبة">Engagement · خطوبة</option>
-                  <option value="Henna Night · ليلة الحنة">Henna Night · ليلة حنة</option>
+                  <option value="Henna Night · ليلة حنة">Henna Night · ليلة حنة</option>
                   <option value="Save the Date · احفظ التاريخ">Save the Date · احفظ التاريخ</option>
                   <option value="Private Celebration · مناسبة خاصة">Bridal / Baby Shower / Private Event</option>
                 </select>
+              </div>
+              <div class="field">
+                <label for="bCouple">Couple Names · أسماء العروسين (اختياري)</label>
+                <input id="bCouple" autocomplete="off" placeholder="Karim & Nour / كريم و نور">
+              </div>
+              <div class="field">
+                <label for="bDateVenue">Date &amp; Venue/City · التاريخ والقاعة (اختياري)</label>
+                <input id="bDateVenue" autocomplete="off" placeholder="18 Sep · Cairo / التجمع / إسكندرية">
               </div>
             </div>
 
             <div class="exp-opts" id="expOpts">
               <label class="exp-opt">
-                <input type="checkbox" value="Interactive Digital Invitation (Custom Colors, Song, Maps & RSVP)" data-key="invite" checked />
+                <input type="checkbox" value="الدعوة الرقمية التفاعلية · Interactive Digital Invitation" data-key="invite" checked />
                 <div><b>Digital Invitation</b><span>الدعوة الرقمية التفاعلية بالألوان والأغنية واللوكيشن</span></div>
               </label>
               <label class="exp-opt">
-                <input type="checkbox" value="Live QR Guest Camera & Private Google Drive Album" data-key="qrcam" />
+                <input type="checkbox" value="كاميرا الضيوف السرية QR · QR Guest Camera (Google Drive)" data-key="qrcam" />
                 <div><b>QR Guest Camera (Private Drive)</b><span>ألبوم صور وفيديوهات الضيوف السري</span></div>
               </label>
               <label class="exp-opt">
-                <input type="checkbox" value="Table Seating & VIP QR Entry Passes" data-key="seating" />
+                <input type="checkbox" value="باركود دخول VIP ورقم الطاولة · VIP QR & Table Seating" data-key="seating" />
                 <div><b>Table Seating &amp; VIP QR Passes</b><span>رقم الطاولة وكارت دخول QR لكل ضيف</span></div>
               </label>
               <label class="exp-opt">
-                <input type="checkbox" value="Voice & Written Wishes Guestbook" data-key="voice" />
+                <input type="checkbox" value="دفتر التهاني الصوتي والمكتوب · Voice & Written Guestbook" data-key="voice" />
                 <div><b>Voice &amp; Written Guestbook</b><span>دفتر التهاني الصوتي والمكتوب</span></div>
               </label>
               <label class="exp-opt">
-                <input type="checkbox" value="15-30s Vertical Reels Video Invitation" data-key="reels" />
+                <input type="checkbox" value="فيديو ريلز عمودي للدعوة · 15–30s Vertical Reels Video" data-key="reels" />
                 <div><b>15–30s Vertical Reels Video</b><span>فيديو ريلز عمودي للواتساب والإنستجرام</span></div>
               </label>
               <label class="exp-opt">
-                <input type="checkbox" value="Multi-Version / Bilingual Links (AR + EN / VIP)" data-key="multi" />
+                <input type="checkbox" value="نسخ متعددة (عربي + إنجليزي / VIP) · Bilingual & VIP Links" data-key="multi" />
                 <div><b>Multi-Version &amp; Bilingual Links</b><span>نسخ متعددة (عربي / إنجليزي / VIP)</span></div>
               </label>
               <label class="exp-opt">
-                <input type="checkbox" value="Live RSVP & Guest Management Sheet" data-key="rsvp" />
+                <input type="checkbox" value="شيت تنظيم وتأكيد حضور الضيوف · Live RSVP Guest Sheet" data-key="rsvp" />
                 <div><b>Guest Management &amp; RSVP Sheet</b><span>شيت حضور وإدارة الضيوف (Excel)</span></div>
               </label>
               <label class="exp-opt">
-                <input type="checkbox" value="Matching Save the Date & Post-Wedding Thank You Cards" data-key="suite" />
+                <input type="checkbox" value="كروت احفظوا التاريخ والشكر · Save the Date & Thank You Cards" data-key="suite" />
                 <div><b>Save the Date &amp; Thank You Cards</b><span>كروت احفظ التاريخ والشكر بنفس الثيم</span></div>
               </label>
             </div>
@@ -1249,7 +1257,7 @@
   <span aria-hidden="true">↓</span>
 </a>
 
-<script src="assets/data.js?v=20261128f"></script><script src="assets/site.js?v=20261128f"></script>
+<script src="assets/data.js?v=20261128h"></script><script src="assets/site.js?v=20261128h"></script>
 <script>
   Shell.init('home');
   const S = SITE, $ = id => document.getElementById(id);
@@ -1426,7 +1434,26 @@
     }
     $('frame').src = Shell.buildUrl(s.file, x, true);
     $('full').href = Shell.buildUrl(s.file, x);
-    $('order').href = Shell.wa(`Hello MEEM! I'd like design #${s.num} (${s.title})${x.couple ? ' for ' + x.couple : ''}${x.date ? ' on ' + x.date : ''}${x.venue ? ' at ' + x.venue : ''}${x.table ? ' (with table seating on phone)' : ''}${hasPhoto ? ' (with our couple photo)' : ''}.`);
+    const themeSel = $('th') && $('th').value ? $('th').options[$('th').selectedIndex].text : '';
+    const songSel = $('song') && $('song').value ? $('song').options[$('song').selectedIndex].text : (s.moodboard && s.moodboard.soundtrack ? s.moodboard.soundtrack : '');
+    $('order').href = Shell.wa(Shell.orderMessage({
+      source: 'studio',
+      sample: s,
+      extra: x,
+      couple: x.couple,
+      date: x.date,
+      venue: x.venue,
+      themeLabel: themeSel,
+      songLabel: songSel,
+      table: x.table,
+      hasPhoto
+    }));
+    // Mirror typed Try-It-Live details into Customise section if still blank
+    if ($('bCouple') && !$('bCouple').dataset.edited && x.couple) $('bCouple').value = x.couple;
+    if ($('bDateVenue') && !$('bDateVenue').dataset.edited && (x.date || x.venue)) {
+      $('bDateVenue').value = [x.date, x.venue].filter(Boolean).join(' · ');
+    }
+    if (typeof updateBuilder === 'function') updateBuilder();
   }
   let customPhotoData = '';
   function syncPhotoUI(active, dataUrl) {
@@ -1530,7 +1557,7 @@
   });
   updateTry();
 
-  $('ctaWa').href = Shell.wa('Hello MEEM! I would like to order a digital invitation.');
+  $('ctaWa').href = Shell.wa(Shell.generalInquiryMsg());
   if ($('qrAddonWa')) $('qrAddonWa').href = Shell.wa('Hello MEEM! I would like to order the Standalone Live QR Guest Camera & Private Google Drive Album.');
   if ($('addonSeatingWa')) $('addonSeatingWa').href = Shell.wa('Hello MEEM! I would like to ask about VIP QR Entry Passes & Table Seating.');
   if ($('addonVoiceWa')) $('addonVoiceWa').href = Shell.wa('Hello MEEM! I would like to add the Voice & Written Wishes Guestbook add-on.');
@@ -1569,8 +1596,20 @@
         : `<li style="color:var(--muted)">Tick your invitation or any add-ons on the left</li>`;
     }
     if ($('bsWaBtn')) {
-      const chosenLines = opts.length ? opts.join('\n- ') : 'Interactive Digital Invitation';
-      const msg = `Hello MEEM! I would like to customise my order:\n• Occasion: ${ev}${hasInvite ? `\n• Design: ${des}` : ''}\n• Selected Items:\n- ${chosenLines}\n\nPlease share pricing & next steps.`;
+      const coupleTxt = ($('bCouple') && $('bCouple').value.trim()) || tryData().couple || '';
+      const dvRaw = ($('bDateVenue') && $('bDateVenue').value.trim()) || '';
+      const matchedSample = S.SAMPLES.find(x => `#${x.num} — ${x.title}` === des);
+      const msg = Shell.orderMessage({
+        source: 'builder',
+        sample: matchedSample || null,
+        hasInvite,
+        occasion: ev,
+        designLabel: des === 'Not decided yet' ? 'سأختار معكم · Help me choose' : des,
+        couple: coupleTxt,
+        date: dvRaw || tryData().date || '',
+        venue: (!dvRaw && tryData().venue) ? tryData().venue : (dvRaw ? 'مذكور مع التاريخ أعلاه' : ''),
+        items: opts
+      });
       $('bsWaBtn').href = Shell.wa(msg);
     }
     syncAddonStripCards();
@@ -1620,6 +1659,8 @@
   if ($('expOpts')) $('expOpts').addEventListener('change', updateBuilder);
   if ($('bDesign')) $('bDesign').addEventListener('change', updateBuilder);
   if ($('bEvent')) $('bEvent').addEventListener('change', updateBuilder);
+  if ($('bCouple')) $('bCouple').addEventListener('input', () => { $('bCouple').dataset.edited = '1'; updateBuilder(); });
+  if ($('bDateVenue')) $('bDateVenue').addEventListener('input', () => { $('bDateVenue').dataset.edited = '1'; updateBuilder(); });
   updateBuilder();
 
   /* ===== 4. HYDRATE LOCAL DEV SERVER API (ONLY ON LOCALHOST) ===== */

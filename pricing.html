@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/logos/meem-logo-320.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261128h">
 <style>
   .order-layout { display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 22px; align-items: start; }
   .orderform { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
@@ -151,7 +151,7 @@
     </div>
   </section>
 </main>
-<script src="assets/data.js"></script><script src="assets/site.js"></script>
+<script src="assets/data.js?v=20261128h"></script><script src="assets/site.js?v=20261128h"></script>
 <script>
   Shell.init('pricing.html');
   const S = SITE, $ = id => document.getElementById(id);
@@ -195,17 +195,19 @@
       ? labels.map(l => `<li>${l}</li>`).join('')
       : `<li style="color:var(--muted)">Select your invitation or any add-ons</li>`;
 
-    const msg =
-      `Hello MEEM! I would like to customise my order:\n` +
-      `• Names: ${$('n').value.trim() || '—'}\n` +
-      `• Occasion: ${$('evType').value}\n` +
-      (hasInvite ? `• Design: ${designName}\n` : '') +
-      `• Language: ${$('langPref').value}\n` +
-      `• Date: ${$('ev').value || 'To be confirmed'}\n` +
-      `• City / Venue: ${$('city').value.trim() || '—'}\n` +
-      `• Selected Items:\n- ${(labels.length ? labels : ['Interactive Digital Invitation']).join('\n- ')}\n` +
-      ($('nt').value.trim() ? `• Notes: ${$('nt').value.trim()}\n` : '') +
-      `\nPlease share pricing & next steps.`;
+    const msg = Shell.orderMessage({
+      source: 'builder',
+      sample: found || null,
+      hasInvite,
+      occasion: $('evType').value,
+      designLabel: designName === 'Not decided yet' ? 'سأختار معكم · Help me choose' : designName,
+      couple: $('n').value.trim(),
+      date: $('ev').value,
+      venue: $('city').value.trim(),
+      lang: $('langPref').value,
+      notes: $('nt').value.trim(),
+      items: labels
+    });
     $('send').href = Shell.wa(msg);
   }
 
