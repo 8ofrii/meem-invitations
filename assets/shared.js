@@ -2158,21 +2158,25 @@
     const isClientSite = document.body && document.body.dataset.clientSite === 'true';
     if (!isCleanMode && !isClientSite) {
       const back = document.createElement('a');
-      back.href = '../collection.html';
+      back.href = '../#designs';
       back.textContent = isRTL ? '← كل التصاميم' : '← All Designs';
+      back.addEventListener('click', (e) => { e.stopPropagation(); });
       Object.assign(back.style, {
         position: 'fixed',
         top: '14px',
         left: '14px',
         padding: '7px 14px',
         borderRadius: '999px',
-        background: 'rgba(15, 15, 18, 0.62)',
-        color: '#fff',
+        background: 'rgba(13, 59, 46, 0.86)',
+        color: '#FFFDF9',
         textDecoration: 'none',
         fontSize: '12px',
+        fontWeight: '600',
         fontFamily: 'system-ui, -apple-system, sans-serif',
-        backdropFilter: 'blur(10px)',
-        border: '1px solid rgba(255,255,255,0.2)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        border: '1px solid rgba(232, 202, 140, 0.55)',
+        boxShadow: '0 6px 18px rgba(0,0,0,0.24)',
         zIndex: '9995'
       });
       document.body.appendChild(back);

@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/logos/meem-logo-320.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261128g">
 <style>
   .controls { position: sticky; top: 76px; z-index: 50; background: var(--glass-surface); backdrop-filter: blur(26px) saturate(175%); -webkit-backdrop-filter: blur(26px) saturate(175%); border: 1.5px solid var(--glass-border); border-radius: 24px; padding: 16px; display: grid; gap: 12px; box-shadow: var(--glass-bevel), var(--glass-shadow); }
   .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -160,9 +160,9 @@
 <body>
 <main class="container">
   <div class="page-head">
-    <div class="crumbs"><a href="index.html">Home</a> / Designs</div>
+    <div class="crumbs"><a href="/">Home</a> / Designs</div>
     <h1 class="h1">The <em>Designs</em></h1>
-    <p class="lead">23 designs across interactive experiences and quiet classic stationery cards.</p>
+    <p class="lead" id="colLead">41 curated designs across Liquid Glass, interactive experiences, video reels, and quiet classic stationery cards.</p>
   </div>
 
   <div class="controls">
@@ -179,16 +179,19 @@
 
   <div id="root" style="margin-bottom:40px"></div>
 </main>
-<script src="assets/data.js"></script><script src="assets/site.js"></script>
+<script src="assets/data.js?v=20261128g"></script><script src="assets/site.js?v=20261128g"></script>
 <script>
   Shell.init('collection.html');
   const S = SITE, root = document.getElementById('root'), q = document.getElementById('q'), x = document.getElementById('x');
+  const VIS = S.SAMPLES.filter(s => !s.hidden);
+  const colLead = document.getElementById('colLead');
+  if (colLead) colLead.textContent = `${VIS.length} curated designs across Liquid Glass, interactive experiences, video reels, and quiet classic stationery cards.`;
   const params = new URLSearchParams(location.search);
   const st = { q: params.get('q') || '', cat: params.get('cat') || 'all' };
   q.value = st.q;
 
   function countFor(catId) {
-    return catId === 'all' ? S.SAMPLES.length : S.SAMPLES.filter(s => s.cat === catId).length;
+    return catId === 'all' ? VIS.length : VIS.filter(s => s.cat === catId).length;
   }
   const ALL_ICON = '<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
   document.getElementById('tabs').innerHTML =
@@ -205,15 +208,15 @@
   function ok(s) {
     if (st.cat !== 'all' && s.cat !== st.cat) return false;
     if (st.q) {
-      const hay = [s.num, s.title, s.subtitle, s.venue, s.desc, ...s.features].join(' ').toLowerCase();
+      const hay = [s.num, s.title, s.subtitle, s.venue, s.desc, ...(s.features || [])].join(' ').toLowerCase();
       return st.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
     }
     return true;
   }
 
   function render() {
-    const list = S.SAMPLES.filter(ok);
-    document.getElementById('count').textContent = `Showing ${list.length} of ${S.SAMPLES.length}`;
+    const list = VIS.filter(ok);
+    document.getElementById('count').textContent = `Showing ${list.length} of ${VIS.length}`;
     x.classList.toggle('on', !!st.q);
     document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.c === st.cat));
     if (!list.length) {
@@ -231,7 +234,6 @@
   q.addEventListener('input', () => { st.q = q.value.trim(); render(); });
   x.addEventListener('click', () => { q.value = ''; st.q = ''; render(); q.focus(); });
   document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) { st.cat = b.dataset.c; render(); } });
-  document.getElementById('langSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.lang = b.dataset.l; render(); } });
   document.getElementById('clean').addEventListener('change', e => { sessionStorage.setItem('clean', e.target.checked ? '1' : ''); });
   render();
 </script>
