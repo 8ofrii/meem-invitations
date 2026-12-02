@@ -38,7 +38,7 @@
   const readParam = (keys) => {
     for (const k of keys) {
       const v = params.get(k);
-      if (v && v.trim()) return v.trim();
+      if (v && v.trim() && !/^202\d{5}[a-z0-9]*$/i.test(v.trim())) return v.trim();
     }
     return '';
   };
@@ -46,7 +46,7 @@
   const customGroom = readParam(['groom', 'g']);
   const customBride = readParam(['bride', 'b']);
   let customCouple = readParam(['couple', 'c']);
-  const customVenue = readParam(['venue', 'v']);
+  const customVenue = readParam(['venue']);
   const customDate = readParam(['date', 'dt']);
   const customLang = readParam(['lang', 'language', 'l']);
   const customSong = readParam(['song', 'music', 'm', 'audio']);
@@ -215,25 +215,32 @@
 
       /* Interactive Scratch-Off Date Cards */
       .wi-scratch-grid {
-        display: flex;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 102px));
         justify-content: center;
-        gap: 16px;
-        flex-wrap: wrap;
-        margin: 22px auto 12px;
+        justify-items: center;
+        gap: clamp(8px, 2.5vw, 16px);
+        width: 100%;
+        max-width: 338px;
+        margin: 20px auto 12px;
+        box-sizing: border-box;
       }
       .wi-scratch-card {
         position: relative;
-        width: 112px;
-        height: 112px;
+        width: 100%;
+        max-width: 102px;
+        aspect-ratio: 1 / 1;
+        height: auto;
         border-radius: 50%;
         overflow: hidden;
         border: 2px solid rgba(207, 171, 102, 0.75);
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14), inset 0 0 18px rgba(207, 171, 102, 0.25);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.13), inset 0 0 16px rgba(207, 171, 102, 0.25);
         user-select: none;
         touch-action: none;
         cursor: grab;
         background: radial-gradient(circle, #FFFDF8 0%, #F4E7CF 100%);
         color: #3A2B18;
+        box-sizing: border-box;
       }
       .wi-scratch-card:active { cursor: grabbing; }
       .wi-scratch-under {
@@ -243,19 +250,19 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 8px;
+        padding: 6px;
         text-align: center;
       }
       .wi-scratch-val {
-        font-size: 26px;
+        font-size: clamp(19px, 5.2vw, 25px);
         font-weight: 700;
         line-height: 1.1;
       }
       .wi-scratch-sub {
-        font-size: 11px;
-        letter-spacing: 0.12em;
+        font-size: clamp(9px, 2.4vw, 11px);
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        opacity: 0.75;
+        opacity: 0.78;
         margin-top: 3px;
       }
       .wi-scratch-canvas {

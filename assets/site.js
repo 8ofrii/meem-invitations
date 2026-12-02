@@ -18,7 +18,7 @@
   document.documentElement.dataset.theme = effectiveTheme;
   if (typeof localStorage !== 'undefined') localStorage.setItem('meem_site_theme', effectiveTheme);
 
-  const BUILD_VER = '20261128h';
+  const BUILD_VER = '20261202a';
   const PUBLIC_BASE = 'https://meem-invitations.onrender.com';
   const wa = (msg) => `https://wa.me/${S.WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
@@ -64,7 +64,7 @@
     }
 
     if (opts.source === 'studio' && s) {
-      const previewLink = `${PUBLIC_BASE}/${buildUrl(s.file, opts.extra || {})}`;
+      const previewLink = `${PUBLIC_BASE}/${buildUrl(s.file, opts.extra || {}, false, true)}`;
       const lines = [
         '✨ *طلب تصميم من الاستوديو التفاعلي — MEEM • ميم* ✨',
         '━━━━━━━━━━━━━━━━━━━━',
@@ -107,12 +107,12 @@
     return generalInquiryMsg();
   }
 
-  function buildUrl(file, extra, clean) {
+  function buildUrl(file, extra, clean, noCacheBust) {
     extra = extra || {};
     const q = new URLSearchParams();
     ['groom', 'bride', 'couple', 'venue', 'date', 'guest', 'table', 'theme', 'photo', 'lang', 'song', 'songsrc'].forEach((k) => extra[k] && q.set(k, extra[k]));
     if (clean) q.set('clean', '1');
-    q.set('v', BUILD_VER);
+    if (!noCacheBust) q.set('_cb', BUILD_VER);
     const s = q.toString();
     return s ? `${file}?${s}` : file;
   }
