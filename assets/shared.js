@@ -982,7 +982,7 @@
       : (mood || bodyMood || currentMood || 'alexis_tamally_maak');
     if (chosenMood === 'silent' || chosenMood === 'none' || chosenMood === 'mute') return;
     currentMood = chosenMood;
-    if (musicPlaying) return;
+    if (musicPlaying && bgAudioEl && !bgAudioEl.paused) return;
 
     activeMixList = (!customSongSrc && !(!customSong && bodyMusicSrc) && AUDIO_MIXES[currentMood]) ? AUDIO_MIXES[currentMood].map(resolveAudioPath) : null;
     activeMixIdx = 0;
@@ -1013,14 +1013,16 @@
         });
       }
       bgAudioEl.loop = !(activeMixList && activeMixList.length > 1);
-      if (!bgAudioEl.src || !bgAudioEl.src.endsWith(trackSrc.replace(/^\.\.\//, ''))) {
+      const cleanTrackSuffix = trackSrc.replace(/^(\.\.\/)+/, '');
+      if (!bgAudioEl.src || !bgAudioEl.src.endsWith(cleanTrackSuffix)) {
         bgAudioEl.src = trackSrc;
       }
-      bgAudioEl.volume = 0.72;
+      bgAudioEl.volume = 0.78;
       const p = bgAudioEl.play();
       if (p && typeof p.then === 'function') {
         p.catch(() => {
-          if (musicPlaying) startSynthFallback(currentMood);
+          musicPlaying = false;
+          updateMusicFab();
         });
       }
     } catch (_) {
