@@ -915,8 +915,8 @@
 
 <body class="wi-scroll-locked" data-client-site="true" data-no-floating-bar="true" data-no-music="true">
 
-  <!-- Preloaded Dedicated HTML5 Audio (Starts at 0:10 & Plays Extended Romantic Arabic Mix) -->
-  <audio id="weddingAudio" src="../../assets/audio/elissa-men-awal-deqiqa.mp3" preload="auto" playsinline></audio>
+  <!-- Preloaded Dedicated HTML5 Audio (Elissa & Saad Lamjarred — Men Awal Deqiqa 0:20 -> 0:55) -->
+  <audio id="weddingAudio" src="../../assets/audio/elissa-men-awal-deqiqa.mp3?v=2" preload="auto" playsinline></audio>
 
   <!-- Floating Speaker Mute / Unmute Button -->
   <button type="button" id="custom-music-fab" aria-label="تشغيل أو إيقاف الأغنية" title="تشغيل / إيقاف الأغنية">
@@ -1182,10 +1182,11 @@
 
       var PLAYLIST = [
         {
-          src: '../../assets/audio/elissa-men-awal-deqiqa.mp3',
-          fallback: 'https://meem-invitations.onrender.com/assets/audio/elissa-men-awal-deqiqa.mp3',
+          src: '../../assets/audio/elissa-men-awal-deqiqa.mp3?v=2',
+          fallback: 'https://meem-invitations.onrender.com/assets/audio/elissa-men-awal-deqiqa.mp3?v=2',
           label: 'إليسا وسعد لمجرد — من أول دقيقة',
-          startAt: 20
+          startAt: 20,
+          endAt: 55
         }
       ];
 
@@ -1273,6 +1274,12 @@
         audio.addEventListener('play', function () { applyStartOffset(); syncMusicUI(); });
         audio.addEventListener('playing', function () { applyStartOffset(); syncMusicUI(); });
         audio.addEventListener('pause', syncMusicUI);
+        audio.addEventListener('timeupdate', function () {
+          var t = PLAYLIST[trackIdx];
+          if (t && t.endAt && audio.currentTime >= t.endAt) {
+            try { audio.currentTime = t.startAt || 0; } catch (_) {}
+          }
+        });
         audio.addEventListener('ended', function () {
           trackIdx = (trackIdx + 1) % PLAYLIST.length;
           playCurrentTrack(true);
