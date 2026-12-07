@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ahmed &amp; Rania • أحمد و رانيا — Wedding Invitation (25.12.2026)</title>
+
+  <!-- Rich WhatsApp & Social Preview -->
+  <meta name="description" content="الجمعة 25 ديسمبر 2026 • قاعة الماسة الأوبن إير — بنها (El Masa Open Air Hall, Benha) — نتشرف بحضوركم حفل زفاف أحمد و رانيا" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ahmed &amp; Rania • أحمد و رانيا 💍✨" />
+  <meta property="og:description" content="Wedding Celebration • الجمعة 25 ديسمبر 2026 • قاعة الماسة الأوبن إير — بنها (El Masa Open Air, Benha)" />
+  <meta property="og:image" content="https://meem-invitations.onrender.com/assets/images/el-masa-open-air-benha.jpg?v=2" />
+  <meta property="og:url" content="https://meem-invitations.onrender.com/clients/ahmed-rania/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0D162B" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --midnight: #0C1426;
+      --midnight-soft: #15223D;
+      --sapphire: #1E3259;
+      --ivory: #FCF9F3;
+      --pearl: #F4ECE0;
+      --champagne: #EAD6AE;
+      --gold: #C89F4E;
+      --gold-light: #E9CE8A;
+      --gold-deep: #8C6824;
+      --ink: #1F1B16;
+      --muted: #65594B;
+      --line: rgba(200, 159, 78, 0.36);
+      --num-font: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip !important;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(233, 206, 138, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 85% 90%, rgba(30, 50, 89, 0.14) 0%, transparent 50%),
+        linear-gradient(180deg, #0E182E 0%, #152340 24%, var(--ivory) 24.2%, var(--pearl) 100%);
+      padding: 72px 14px 56px;
+      position: relative;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    body.wi-scroll-locked {
+      overflow: hidden !important;
+      height: 100dvh;
+    }
+
+    /* Ambient Starlit Venue Backdrop */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      background: url('../../assets/images/el-masa-open-air-benha.jpg?v=2') center/cover no-repeat;
+      opacity: 0.08;
+      filter: contrast(1.06) saturate(0.9);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =====================================================================
+       FLOATING ARABIC / ENGLISH LANGUAGE TOGGLE PILL (ALWAYS ACCESSIBLE)
+       ===================================================================== */
+    .lang-switcher {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9500;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(12, 20, 38, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(233, 206, 138, 0.42);
+      box-shadow: 0 10px 28px rgba(7, 12, 24, 0.34);
+      direction: ltr;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(252, 249, 243, 0.78);
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      color: #FFFDF8;
+    }
+    .lang-btn.is-active {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #121A2E;
+      box-shadow: 0 3px 12px rgba(200, 159, 78, 0.38);
+    }
+
+    /* =====================================================================
+       FLOATING MUSIC FAB
+       ===================================================================== */
+    #custom-music-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 18px;
+      z-index: 8000;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(233, 206, 138, 0.6);
+      background: rgba(12, 20, 38, 0.9);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(8, 14, 28, 0.38);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    html[dir="rtl"] #custom-music-fab {
+      right: auto;
+      left: 18px;
+    }
+    #custom-music-fab:hover {
+      transform: scale(1.06);
+    }
+    #custom-music-fab.is-playing {
+      background: linear-gradient(135deg, var(--midnight-soft), var(--midnight));
+      box-shadow: 0 0 0 4px rgba(200, 159, 78, 0.22), 0 10px 26px rgba(8, 14, 28, 0.42);
+    }
+
+    /* =====================================================================
+       3D MIDNIGHT VELVET & DIAMOND-CREST OPENING DOORS
+       ===================================================================== */
+    #door-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 6000;
+      perspective: 1600px;
+      display: flex;
+      direction: ltr;
+      overflow: hidden;
+      background: #0A1120;
+      cursor: pointer;
+      transition: opacity 0.85s ease 0.85s, visibility 0.85s ease 0.85s;
+    }
+    #door-stage.is-open {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .door {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(30, 50, 89, 0.92), rgba(10, 17, 32, 0.98)),
+        repeating-linear-gradient(135deg, rgba(233, 206, 138, 0.05) 0 16px, transparent 16px 32px);
+      border-top: 8px solid rgba(200, 159, 78, 0.42);
+      border-bottom: 8px solid rgba(200, 159, 78, 0.42);
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+      transition: transform 1.25s cubic-bezier(0.74, 0, 0.2, 1);
+    }
+    .door-left {
+      transform-origin: left center;
+      border-left: 8px solid rgba(200, 159, 78, 0.42);
+      border-right: 1.5px solid rgba(233, 206, 138, 0.4);
+    }
+    .door-right {
+      transform-origin: right center;
+      border-right: 8px solid rgba(200, 159, 78, 0.42);
+      border-left: 1.5px solid rgba(233, 206, 138, 0.4);
+    }
+    .door::before {
+      content: '';
+      position: absolute;
+      inset: 22px 14px;
+      border: 1px solid rgba(233, 206, 138, 0.32);
+      border-radius: 120px 120px 14px 14px;
+      pointer-events: none;
+    }
+    .door-handle {
+      position: absolute;
+      top: 50%;
+      width: 7px;
+      height: 76px;
+      margin-top: -38px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--gold-light), var(--gold-deep), var(--gold-light));
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+    .door-left .door-handle { right: 12px; }
+    .door-right .door-handle { left: 12px; }
+
+    #door-stage.is-open .door-left { transform: rotateY(-114deg); }
+    #door-stage.is-open .door-right { transform: rotateY(114deg); }
+
+    .gate-center {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 66px 18px 20px;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.48s ease, transform 0.58s ease;
+    }
+    #door-stage.is-open .gate-center {
+      opacity: 0;
+      transform: scale(1.1);
+    }
+
+    .gate-card {
+      position: relative;
+      z-index: 2;
+      width: min(90vw, 370px);
+      padding: 28px 22px 24px;
+      border-radius: 185px 185px 24px 24px;
+      background:
+        linear-gradient(180deg, #101C34 0%, #0A1120 100%);
+      border: 1.5px solid rgba(233, 206, 138, 0.65);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.65),
+        0 0 0 6px rgba(233, 206, 138, 0.1),
+        inset 0 0 0 6px rgba(233, 206, 138, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #FCF9F3;
+      pointer-events: auto;
+    }
+
+    .diamond-crest {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #274070 0%, #0F1B33 74%, #091122 100%);
+      border: 1.5px solid var(--gold-light);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 0 0 4px rgba(233, 206, 138, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      animation: sealFloat 3.4s ease-in-out infinite;
+    }
+    @keyframes sealFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-3px) scale(1.03); }
+    }
+    .diamond-crest .mono-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .diamond-crest .diamond-ico {
+      font-size: 11px;
+      color: var(--gold-light);
+      margin-bottom: 2px;
+      opacity: 0.9;
+    }
+
+    .gate-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    html[dir="rtl"] .gate-kicker {
+      letter-spacing: 0.02em;
+      text-transform: none;
+      font-size: 13px;
+    }
+
+    .gate-names {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(32px, 8.5vw, 40px);
+      color: #FFFDF8;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    html[dir="ltr"] .gate-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(32px, 8.5vw, 42px);
+    }
+    .gate-names .amp {
+      font-family: 'Great Vibes', cursive;
+      color: var(--gold-light);
+      font-weight: 400;
+      margin: 0 5px;
+    }
+    html[dir="rtl"] .gate-names .amp {
+      font-family: 'Amiri', serif;
+      font-size: 0.85em;
+    }
+
+    .gate-sub-venue {
+      font-size: 12.5px;
+      color: rgba(252, 249, 243, 0.78);
+      margin-bottom: 10px;
+    }
+
+    .gate-date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(233, 206, 138, 0.45);
+      background: rgba(233, 206, 138, 0.12);
+      color: var(--gold-light);
+      font-family: var(--num-font);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      direction: ltr;
+      margin-bottom: 14px;
+    }
+
+    .gate-ayah {
+      font-family: 'Amiri', serif;
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(252, 249, 243, 0.88);
+      max-width: 300px;
+      margin-bottom: 18px;
+    }
+    html[dir="ltr"] .gate-ayah {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .open-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #F0D99C 0%, var(--gold) 100%);
+      color: #10182B;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(200, 159, 78, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .open-cta-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(200, 159, 78, 0.45);
+    }
+
+    /* =====================================================================
+       MAIN INVITATION SHELL
+       ===================================================================== */
+    .invite-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .palace-arch-card {
+      background: rgba(252, 249, 243, 0.97);
+      border: 1.5px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow:
+        0 26px 70px rgba(12, 20, 38, 0.2),
+        0 0 0 6px rgba(252, 249, 243, 0.45);
+    }
+
+    /* =====================================================================
+       HERO BANNER WITH REAL EL MASA OPEN AIR PHOTO
+       ===================================================================== */
+    .hero-venue-banner {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      overflow: hidden;
+      background: var(--midnight);
+    }
+    .hero-venue-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+      transform: scale(1.03);
+      animation: heroSlowZoom 16s ease-in-out infinite alternate;
+    }
+    @keyframes heroSlowZoom {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.1); }
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(12, 20, 38, 0.45) 0%,
+        rgba(12, 20, 38, 0.18) 38%,
+        rgba(12, 20, 38, 0.78) 76%,
+        rgba(12, 20, 38, 0.96) 100%
+      );
+      pointer-events: none;
+    }
+    .hero-overlay-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 20px 20px 26px;
+      color: #FFFDF8;
+    }
+
+    .hero-top-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(12, 20, 38, 0.62);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(233, 206, 138, 0.42);
+      color: var(--gold-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    html[dir="rtl"] .hero-top-tag {
+      letter-spacing: 0.02em;
+      text-transform: none;
+      font-size: 12.5px;
+    }
+
+    .hero-bottom-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-names {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(38px, 10vw, 54px);
+      line-height: 1.18;
+      color: #FFFDF8;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+    html[dir="ltr"] .hero-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(40px, 10.5vw, 56px);
+      letter-spacing: 0.02em;
+    }
+    .hero-names .amp {
+      font-family: 'Great Vibes', cursive;
+      color: var(--gold-light);
+      font-weight: 400;
+      margin: 0 6px;
+    }
+    html[dir="rtl"] .hero-names .amp {
+      font-family: 'Amiri', serif;
+      font-size: 0.82em;
+    }
+
+    .hero-date-line {
+      margin-top: 6px;
+      font-family: var(--num-font);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--gold-light);
+      direction: ltr;
+    }
+
+    /* Song Chip */
+    .song-chip {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(233, 206, 138, 0.45);
+      background: rgba(12, 20, 38, 0.65);
+      backdrop-filter: blur(8px);
+      color: #FCF9F3;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .song-chip:hover {
+      background: rgba(20, 34, 62, 0.85);
+      transform: translateY(-1px);
+    }
+    .song-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+    }
+    .song-bars i {
+      display: block;
+      width: 2.5px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--gold-light);
+      transition: height 0.2s ease;
+    }
+    .song-chip.is-playing .song-bars i:nth-child(1) { animation: barEq 0.75s ease-in-out infinite; }
+    .song-chip.is-playing .song-bars i:nth-child(2) { animation: barEq 0.55s ease-in-out 0.15s infinite; }
+    .song-chip.is-playing .song-bars i:nth-child(3) { animation: barEq 0.85s ease-in-out 0.3s infinite; }
+    @keyframes barEq {
+      0%, 100% { height: 4px; }
+      50% { height: 13px; }
+    }
+
+    /* =====================================================================
+       CARD BODY CONTENT
+       ===================================================================== */
+    .card-inner {
+      padding: 34px 24px 36px;
+      text-align: center;
+    }
+
+    .top-crest {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--midnight-soft), var(--midnight));
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      box-shadow: 0 8px 20px rgba(12, 20, 38, 0.16);
+    }
+
+    .bismillah-line {
+      font-family: 'Amiri', serif;
+      font-size: 20px;
+      color: var(--gold-deep);
+      margin-bottom: 10px;
+    }
+    html[dir="ltr"] .bismillah-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+    }
+
+    .guest-badge {
+      display: none;
+      margin: 6px auto 14px;
+      padding: 7px 20px;
+      border-radius: 999px;
+      background: rgba(200, 159, 78, 0.14);
+      border: 1px solid rgba(200, 159, 78, 0.42);
+      color: var(--midnight);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .guest-badge.has-guest {
+      display: inline-block;
+    }
+
+    .welcome-text {
+      font-family: 'Amiri', serif;
+      font-size: 20px;
+      line-height: 1.8;
+      color: var(--ink);
+      max-width: 440px;
+      margin: 0 auto 18px;
+    }
+    html[dir="ltr"] .welcome-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      line-height: 1.55;
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 22px auto;
+      color: var(--gold);
+      font-size: 13px;
+    }
+    .gold-divider::before,
+    .gold-divider::after {
+      content: '';
+      height: 1px;
+      width: 78px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* =====================================================================
+       SECTION CARDS (DATE & COUNTDOWN / VENUE & MAP)
+       ===================================================================== */
+    .section-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(18, 28, 48, 0.06);
+    }
+
+    .sec-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 6px;
+    }
+    html[dir="rtl"] .sec-eyebrow {
+      letter-spacing: 0.03em;
+      text-transform: none;
+      font-size: 12.5px;
+    }
+
+    .sec-title {
+      font-family: 'Amiri', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--midnight);
+      margin-bottom: 18px;
+    }
+    html[dir="ltr"] .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+    }
+
+    /* Date Trio */
+    .date-trio {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FBF7EE 0%, #F4EBDC 100%);
+      border: 1px solid rgba(200, 159, 78, 0.34);
+      margin-bottom: 18px;
+    }
+    .date-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .date-side-main {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--midnight);
+    }
+    .date-side-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .center-day {
+      padding: 0 18px;
+      border-inline: 1.5px solid rgba(200, 159, 78, 0.42);
+    }
+    .big-day-num {
+      font-family: var(--num-font);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--midnight);
+    }
+    .month-yr {
+      margin-top: 4px;
+      font-family: var(--num-font);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold-deep);
+      direction: ltr;
+    }
+
+    /* Countdown */
+    .cd-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .cd-box {
+      background: linear-gradient(180deg, var(--midnight-soft) 0%, var(--midnight) 100%);
+      border: 1px solid rgba(233, 206, 138, 0.35);
+      border-radius: 14px;
+      padding: 14px 6px;
+      color: #FFFDF8;
+      box-shadow: 0 8px 18px rgba(12, 20, 38, 0.16);
+    }
+    .cd-num {
+      display: block;
+      font-family: var(--num-font);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--gold-light);
+    }
+    .cd-lbl {
+      display: block;
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(252, 249, 243, 0.8);
+    }
+
+    /* =====================================================================
+       VENUE PHOTO CARD & INTERACTIVE MAP
+       ===================================================================== */
+    .venue-visual {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid rgba(200, 159, 78, 0.42);
+      cursor: zoom-in;
+      background: var(--midnight);
+    }
+    .venue-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .venue-visual:hover img {
+      transform: scale(1.04);
+    }
+    .venue-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12, 20, 38, 0.08) 30%, rgba(12, 20, 38, 0.86) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 16px;
+      text-align: center;
+      color: #FFFDF8;
+    }
+    .venue-pin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(233, 206, 138, 0.22);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(233, 206, 138, 0.52);
+      color: var(--gold-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .venue-name-overlay {
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #FFFDF8;
+    }
+    html[dir="ltr"] .venue-name-overlay {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+    }
+
+    .venue-address {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .map-frame-wrap {
+      width: 100%;
+      height: 220px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+      background: #E9E2D4;
+    }
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-map, .btn-cal {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .btn-map {
+      background: linear-gradient(135deg, var(--midnight-soft) 0%, var(--midnight) 100%);
+      color: var(--gold-light);
+      border: 1px solid rgba(233, 206, 138, 0.48);
+      box-shadow: 0 10px 24px rgba(12, 20, 38, 0.2);
+    }
+    .btn-map:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(12, 20, 38, 0.28);
+    }
+    .btn-cal {
+      background: linear-gradient(135deg, #FBF6EA 0%, #F2E5CB 100%);
+      color: var(--midnight);
+      border: 1px solid rgba(200, 159, 78, 0.5);
+    }
+    .btn-cal:hover {
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       CLOSING NOTE & FOOTER
+       ===================================================================== */
+    .closing-note {
+      padding: 16px 12px 6px;
+      text-align: center;
+    }
+    .closing-msg {
+      font-family: 'Amiri', serif;
+      font-size: 21px;
+      color: var(--midnight);
+      line-height: 1.7;
+    }
+    html[dir="ltr"] .closing-msg {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 22px;
+    }
+    .footer-sign {
+      margin-top: 12px;
+      font-family: var(--num-font);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: var(--gold-deep);
+      direction: ltr;
+    }
+
+    /* =====================================================================
+       VENUE PHOTO LIGHTBOX
+       ===================================================================== */
+    #venueLightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9800;
+      background: rgba(8, 13, 24, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    #venueLightbox.is-open {
+      display: flex;
+    }
+    #venueLightbox img {
+      max-width: 96vw;
+      max-height: 86vh;
+      border-radius: 14px;
+      border: 1.5px solid rgba(233, 206, 138, 0.45);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Smooth Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 66px 10px 44px; }
+      .hero-venue-banner { height: 320px; }
+      .card-inner { padding: 26px 16px 28px; }
+      .section-card { padding: 22px 15px; }
+      .big-day-num { font-size: 40px; }
+      .cd-num { font-size: 24px; }
+      .venue-visual { height: 215px; }
+    }
+  </style>
+</head>
+
+<body class="wi-scroll-locked" data-client-site="true" data-no-floating-bar="true" data-no-music="true" data-particles="gold-dust">
+
+  <!-- Preloaded Dedicated HTML5 Audio (Elissa & Saad Lamjarred — Men Awal Deqiqa) -->
+  <audio id="weddingAudio" src="../../assets/audio/elissa-men-awal-deqiqa.mp3" preload="auto" loop playsinline></audio>
+
+  <!-- Floating Arabic / English Language Switcher -->
+  <div class="lang-switcher" role="group" aria-label="Language Switcher">
+    <button type="button" class="lang-btn is-active" id="btnLangAr" data-set-lang="ar">العربية</button>
+    <button type="button" class="lang-btn" id="btnLangEn" data-set-lang="en">English</button>
+  </div>
+
+  <!-- Floating Speaker Mute / Unmute Button -->
+  <button type="button" id="custom-music-fab" aria-label="Play or pause music" title="تشغيل / إيقاف الموسيقى">
+    <svg id="musicIconPaused" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <line x1="23" y1="9" x2="17" y2="15"/>
+      <line x1="17" y1="9" x2="23" y2="15"/>
+    </svg>
+    <svg id="musicIconPlaying" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+    </svg>
+  </button>
+
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       INTERACTIVE 3D MIDNIGHT & DIAMOND OPENING DOORS
+       ===================================================================== -->
+  <div id="door-stage" role="dialog" aria-label="Open Ahmed and Rania Wedding Invitation">
+    <div class="door door-left"><span class="door-handle"></span></div>
+    <div class="door door-right"><span class="door-handle"></span></div>
+
+    <div class="gate-center">
+      <div class="gate-card">
+        <div class="diamond-crest">
+          <span class="diamond-ico" aria-hidden="true">◆</span>
+          <span class="mono-text" data-monogram>A&amp;R</span>
+        </div>
+
+        <div class="gate-kicker" data-i18n="gateKicker">دعوة حفل زفاف</div>
+        <div class="gate-names" data-i18n-html="coupleNames">أحمد <span class="amp">و</span> رانيا</div>
+        <div class="gate-sub-venue" data-i18n="gateVenue">قاعة الماسة الأوبن إير — بنها</div>
+        <div class="gate-date-chip">25 · 12 · 2026</div>
+
+        <p class="gate-ayah" data-i18n="gateAyah">
+          ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+        </p>
+
+        <button type="button" class="open-cta-pill wi-shimmer" id="openDoorsBtn">
+          <span data-i18n="openBtn">افتح دعوتك ✦</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN BILINGUAL INVITATION CARD
+       ===================================================================== -->
+  <main class="invite-wrap">
+    <article class="palace-arch-card">
+
+      <!-- HERO: REAL EL MASA OPEN AIR BENHA NIGHT PHOTO -->
+      <header class="hero-venue-banner">
+        <img
+          src="../../assets/images/el-masa-open-air-benha.jpg?v=2"
+          onerror="this.onerror=null;this.src='/assets/images/el-masa-open-air-benha.jpg?v=2';"
+          alt="قاعة الماسة الأوبن إير بنها — El Masa Open Air Hall, Benha"
+          loading="eager"
+        />
+        <div class="hero-scrim"></div>
+        <div class="hero-overlay-content">
+          <div class="hero-top-tag" data-i18n="heroTag">✦ حفل زفاف تحت النجوم ✦</div>
+
+          <div class="hero-bottom-block">
+            <h1 class="hero-names" data-couple-title data-i18n-html="coupleNames">
+              أحمد <span class="amp">و</span> رانيا
+            </h1>
+            <div class="hero-date-line">25 · 12 · 2026</div>
+
+            <button type="button" class="song-chip" id="songPillBtn" aria-label="Play or pause wedding song">
+              <span class="song-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span data-i18n="songLabel">إليسا وسعد لمجرد — من أول دقيقة</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="card-inner">
+        <div class="top-crest" data-monogram>A&amp;R</div>
+
+        <p class="bismillah-line" data-i18n="bismillah">بسم الله الرحمن الرحيم</p>
+
+        <!-- Personalized Guest Badge (auto-shown if ?guest=Name is in URL) -->
+        <div class="guest-badge" id="guestBadge"></div>
+
+        <p class="welcome-text" data-i18n="welcomeText">
+          تتشرف عائلتا العروسين بدعوتكم لمشاركتنا فرحة العمر والاحتفال بحفل زفافنا في ليلةٍ تزهو بالمحبة وتكتمل بحضوركم
+        </p>
+
+        <div class="gold-divider" aria-hidden="true">◆</div>
+
+        <!-- =================================================================
+             DATE & LIVE COUNTDOWN
+             ================================================================= -->
+        <section class="section-card reveal">
+          <div class="sec-eyebrow" data-i18n="dateEyebrow">احفظوا هذا التاريخ</div>
+          <h2 class="sec-title" data-i18n="dateTitle">موعد حفل الزفاف</h2>
+
+          <div class="date-trio" data-event-date>
+            <div class="date-col">
+              <div class="date-side-main" data-i18n="dayName">الجمعة</div>
+              <div class="date-side-sub" data-i18n="daySub">مساءً</div>
+            </div>
+            <div class="date-col center-day">
+              <div class="big-day-num">25</div>
+              <div class="month-yr">DEC 2026</div>
+            </div>
+            <div class="date-col">
+              <div class="date-side-main" data-i18n="monthName">ديسمبر</div>
+              <div class="date-side-sub">2026</div>
+            </div>
+          </div>
+
+          <div class="cd-title" data-i18n="cdTitle">باقي على ليلتنا السعيدة</div>
+          <div class="cd-grid" id="countdownGrid" data-countdown="2026-12-25T19:00:00+02:00">
+            <div class="cd-box">
+              <span class="cd-num" data-cd="days">00</span>
+              <span class="cd-lbl" data-i18n="cdDays">يوم</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" data-cd="hours">00</span>
+              <span class="cd-lbl" data-i18n="cdHours">ساعة</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" data-cd="minutes">00</span>
+              <span class="cd-lbl" data-i18n="cdMins">دقيقة</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" data-cd="seconds">00</span>
+              <span class="cd-lbl" data-i18n="cdSecs">ثانية</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             VENUE PHOTO, LIVE MAP & ACTIONS (EL MASA OPEN AIR — BENHA)
+             ================================================================= -->
+        <section class="section-card reveal">
+          <div class="sec-eyebrow" data-i18n="venueEyebrow">مكان الاحتفال</div>
+          <h2 class="sec-title" data-i18n="venueTitle">قاعة الماسة الأوبن إير</h2>
+
+          <div class="venue-visual" id="venuePhotoCard" title="Tap to enlarge">
+            <img
+              src="../../assets/images/el-masa-open-air-benha.jpg?v=2"
+              onerror="this.onerror=null;this.src='/assets/images/el-masa-open-air-benha.jpg?v=2';"
+              alt="قاعة الماسة الأوبن إير — بنها"
+              loading="eager"
+            />
+            <div class="venue-visual-overlay">
+              <div class="venue-pin-badge" data-i18n="venueBadge">📍 بنها • القليوبية</div>
+              <div class="venue-name-overlay" data-venue-name data-i18n="venueCardName">قاعة الماسة الأوبن إير — بنها</div>
+            </div>
+          </div>
+
+          <p class="venue-address" data-i18n="venueAddress">
+            ورورة — آخر طريق كفر الجزار، بجوار الكوبري العلوي لمدخل بنها، محافظة القليوبية
+          </p>
+
+          <!-- Embedded Interactive Google Map Pin of El Masa Open Air Benha -->
+          <div class="map-frame-wrap">
+            <iframe
+              title="خريطة قاعة الماسة الأوبن إير بنها — El Masa Open Air Benha Map"
+              src="https://maps.google.com/maps?q=30.4816256,31.172675&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+
+          <div class="action-stack">
+            <a
+              class="btn-map wi-shimmer"
+              href="https://www.google.com/maps/place/%D9%82%D8%A7%D8%B9%D8%A9+%D8%A7%D9%84%D9%85%D8%A7%D8%B3%D8%A9+-+El+Masa+Wedding+Hall%E2%80%AD/@30.4816256,31.172675,17z/data=!3m1!4b1!4m6!3m5!1s0x14f7df4b5c7187ff:0xe81348c192b6d062!8m2!3d30.4816256!4d31.172675!16s%2Fg%2F11cn6q1kwg?entry=ttu"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span data-i18n="mapBtn">فتح موقع القاعة في خرائط جوجل ↗</span>
+            </a>
+
+            <button type="button" class="btn-cal" id="addCalBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span data-i18n="calBtn">حفظ الموعد في التقويم</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- CLOSING NOTE -->
+        <footer class="closing-note reveal">
+          <p class="closing-msg" data-i18n="closingMsg">بحضوركم تكتمل فرحتنا وتزدان ليلتنا 🤍</p>
+          <div class="footer-sign">A &amp; R &nbsp;◆&nbsp; 25 . 12 . 2026</div>
+        </footer>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- Full-Screen Venue Photo Lightbox -->
+  <div id="venueLightbox" role="dialog" aria-label="El Masa Open Air Full Photo">
+    <img src="../../assets/images/el-masa-open-air-benha.jpg?v=2" alt="قاعة الماسة الأوبن إير — بنها" />
+  </div>
+
+  <script src="../../assets/shared.js?_cb=20261207a"></script>
+  <script>
+    (function () {
+      var COPY = {
+        ar: {
+          pageTitle: 'أحمد و رانيا — دعوة زفاف (25 ديسمبر 2026)',
+          gateKicker: 'دعوة حفل زفاف',
+          coupleNames: 'أحمد <span class="amp">و</span> رانيا',
+          gateVenue: 'قاعة الماسة الأوبن إير — بنها',
+          gateAyah: '﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾',
+          openBtn: 'افتح دعوتك ✦',
+          heroTag: '✦ حفل زفاف تحت النجوم ✦',
+          songLabel: 'إليسا وسعد لمجرد — من أول دقيقة',
+          bismillah: 'بسم الله الرحمن الرحيم',
+          guestPrefix: 'نتشرف بدعوة ',
+          welcomeText: 'تتشرف عائلتا العروسين بدعوتكم لمشاركتنا فرحة العمر والاحتفال بحفل زفافنا في ليلةٍ تزهو بالمحبة وتكتمل بحضوركم',
+          dateEyebrow: 'احفظوا هذا التاريخ',
+          dateTitle: 'موعد حفل الزفاف',
+          dayName: 'الجمعة',
+          daySub: 'مساءً',
+          monthName: 'ديسمبر',
+          cdTitle: 'باقي على ليلتنا السعيدة',
+          cdDays: 'يوم',
+          cdHours: 'ساعة',
+          cdMins: 'دقيقة',
+          cdSecs: 'ثانية',
+          venueEyebrow: 'مكان الاحتفال',
+          venueTitle: 'قاعة الماسة الأوبن إير',
+          venueBadge: '📍 بنها • القليوبية',
+          venueCardName: 'قاعة الماسة الأوبن إير — بنها',
+          venueAddress: 'ورورة — آخر طريق كفر الجزار، بجوار الكوبري العلوي لمدخل بنها، محافظة القليوبية',
+          mapBtn: 'فتح موقع القاعة في خرائط جوجل ↗',
+          calBtn: 'حفظ الموعد في التقويم',
+          closingMsg: 'بحضوركم تكتمل فرحتنا وتزدان ليلتنا 🤍'
+        },
+        en: {
+          pageTitle: 'Ahmed & Rania — Wedding Invitation (25 Dec 2026)',
+          gateKicker: 'Wedding Invitation',
+          coupleNames: 'Ahmed <span class="amp">&amp;</span> Rania',
+          gateVenue: 'El Masa Open Air Hall — Benha',
+          gateAyah: '“And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them, and He has put love and mercy between your hearts.”',
+          openBtn: 'Open Your Invitation ✦',
+          heroTag: '✦ An Open-Air Celebration Under The Stars ✦',
+          songLabel: 'Elissa & Saad Lamjarred — Men Awal Deqiqa',
+          bismillah: 'In the Name of Allah, the Most Gracious, the Most Merciful',
+          guestPrefix: 'Warmly inviting ',
+          welcomeText: 'Together with our families, we joyfully invite you to share our happiness and celebrate the beginning of our forever.',
+          dateEyebrow: 'Save The Date',
+          dateTitle: 'Wedding Celebration',
+          dayName: 'Friday',
+          daySub: 'Evening',
+          monthName: 'December',
+          cdTitle: 'Counting Down To Our Night',
+          cdDays: 'Days',
+          cdHours: 'Hours',
+          cdMins: 'Minutes',
+          cdSecs: 'Seconds',
+          venueEyebrow: 'Venue & Location',
+          venueTitle: 'El Masa Open Air Hall',
+          venueBadge: '📍 Benha • Qalyubia',
+          venueCardName: 'El Masa Open Air Hall — Benha',
+          venueAddress: 'Warwarah, End of Kafr El Gazar Rd, next to Benha Entrance Bridge, Al-Qalyubia, Egypt',
+          mapBtn: 'Open Venue in Google Maps ↗',
+          calBtn: 'Save Date to Calendar',
+          closingMsg: 'Your presence is our greatest joy & blessing 🤍'
+        }
+      };
+
+      var EVENT_INFO = {
+        title: 'Ahmed & Rania Wedding | حفل زفاف أحمد و رانيا',
+        start: '2026-12-25T19:00:00+02:00',
+        end: '2026-12-25T23:59:00+02:00',
+        location: 'El Masa Open Air Hall, Warwarah, Banha, Al-Qalyubia, Egypt (قاعة الماسة الأوبن إير — بنها)',
+        description: 'Wedding celebration of Ahmed & Rania at El Masa Open Air Hall, Benha on Friday, December 25, 2026.'
+      };
+
+      var params = new URLSearchParams(window.location.search);
+      var guestParam = (params.get('guest') || '').trim();
+      var initialLang = (params.get('lang') || '').toLowerCase() === 'en' ? 'en' : 'ar';
+      var currentLang = initialLang;
+
+      var btnLangAr = document.getElementById('btnLangAr');
+      var btnLangEn = document.getElementById('btnLangEn');
+      var guestBadge = document.getElementById('guestBadge');
+
+      function applyLanguage(lang) {
+        currentLang = lang === 'en' ? 'en' : 'ar';
+        var dict = COPY[currentLang];
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        document.title = dict.pageTitle;
+
+        if (btnLangAr) btnLangAr.classList.toggle('is-active', currentLang === 'ar');
+        if (btnLangEn) btnLangEn.classList.toggle('is-active', currentLang === 'en');
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n-html');
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        if (guestBadge && guestParam) {
+          guestBadge.textContent = dict.guestPrefix + guestParam;
+          guestBadge.classList.add('has-guest');
+        }
+      }
+
+      if (btnLangAr) {
+        btnLangAr.addEventListener('click', function (e) {
+          e.stopPropagation();
+          applyLanguage('ar');
+        });
+      }
+      if (btnLangEn) {
+        btnLangEn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          applyLanguage('en');
+        });
+      }
+      applyLanguage(initialLang);
+
+      /* Audio Controls */
+      var audio = document.getElementById('weddingAudio');
+      var fab = document.getElementById('custom-music-fab');
+      var iconPlaying = document.getElementById('musicIconPlaying');
+      var iconPaused = document.getElementById('musicIconPaused');
+      var songPill = document.getElementById('songPillBtn');
+      var stage = document.getElementById('door-stage');
+      var openBtn = document.getElementById('openDoorsBtn');
+      var calBtn = document.getElementById('addCalBtn');
+      var venuePhotoCard = document.getElementById('venuePhotoCard');
+      var lightbox = document.getElementById('venueLightbox');
+      var opened = false;
+
+      function syncMusicUI() {
+        var playing = !!(audio && !audio.paused && !audio.ended);
+        if (fab) fab.classList.toggle('is-playing', playing);
+        if (songPill) songPill.classList.toggle('is-playing', playing);
+        if (iconPlaying) iconPlaying.style.display = playing ? 'block' : 'none';
+        if (iconPaused) iconPaused.style.display = playing ? 'none' : 'block';
+      }
+
+      function playWeddingSong() {
+        if (!audio) return;
+        audio.volume = 0.85;
+        var p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(syncMusicUI).catch(function () {
+            if (!audio.dataset.retried) {
+              audio.dataset.retried = '1';
+              audio.src = 'https://meem-invitations.onrender.com/assets/audio/elissa-men-awal-deqiqa.mp3';
+              audio.play().then(syncMusicUI).catch(syncMusicUI);
+            } else {
+              syncMusicUI();
+            }
+          });
+        } else {
+          syncMusicUI();
+        }
+      }
+
+      function toggleWeddingSong(e) {
+        if (e) e.stopPropagation();
+        if (!audio) return;
+        if (audio.paused) {
+          playWeddingSong();
+        } else {
+          audio.pause();
+          syncMusicUI();
+        }
+      }
+
+      if (audio) {
+        audio.addEventListener('play', syncMusicUI);
+        audio.addEventListener('playing', syncMusicUI);
+        audio.addEventListener('pause', syncMusicUI);
+        audio.load();
+      }
+      if (fab) fab.addEventListener('click', toggleWeddingSong);
+      if (songPill) songPill.addEventListener('click', toggleWeddingSong);
+
+      /* Live Countdown (built-in fallback in case shared.js loads asynchronously) */
+      function updateCountdown() {
+        var grid = document.getElementById('countdownGrid');
+        if (!grid) return;
+        var target = new Date(grid.getAttribute('data-countdown')).getTime();
+        var diff = Math.max(0, target - Date.now());
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        var pad = function (n) { return String(n).padStart(2, '0'); };
+        var elD = grid.querySelector('[data-cd="days"]');
+        var elH = grid.querySelector('[data-cd="hours"]');
+        var elM = grid.querySelector('[data-cd="minutes"]');
+        var elS = grid.querySelector('[data-cd="seconds"]');
+        if (elD) elD.textContent = pad(d);
+        if (elH) elH.textContent = pad(h);
+        if (elM) elM.textContent = pad(m);
+        if (elS) elS.textContent = pad(s);
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* Reveal Observer */
+      function revealAll() {
+        var items = document.querySelectorAll('.reveal');
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      function openInvitation(e) {
+        playWeddingSong();
+        if (opened) return;
+        opened = true;
+        if (stage) stage.classList.add('is-open');
+        document.body.classList.remove('wi-scroll-locked');
+
+        if (window.WeddingEffects && typeof WeddingEffects.burstGold === 'function') {
+          var cx = (e && e.clientX) || window.innerWidth / 2;
+          var cy = (e && e.clientY) || window.innerHeight / 2;
+          WeddingEffects.burstGold(cx, cy, 40);
+        }
+        revealAll();
+      }
+
+      if (stage) stage.addEventListener('click', openInvitation);
+      if (openBtn) {
+        openBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          openInvitation(e);
+        });
+      }
+
+      if (calBtn) {
+        calBtn.addEventListener('click', function () {
+          if (window.WeddingCalendar && typeof WeddingCalendar.openGoogleCalendar === 'function') {
+            WeddingCalendar.openGoogleCalendar(EVENT_INFO);
+          } else {
+            var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+              + '&text=' + encodeURIComponent(EVENT_INFO.title)
+              + '&dates=20261225T170000Z/20261225T215900Z'
+              + '&location=' + encodeURIComponent(EVENT_INFO.location)
+              + '&details=' + encodeURIComponent(EVENT_INFO.description);
+            window.open(url, '_blank', 'noopener');
+          }
+        });
+      }
+
+      if (venuePhotoCard && lightbox) {
+        venuePhotoCard.addEventListener('click', function () {
+          lightbox.classList.add('is-open');
+        });
+        lightbox.addEventListener('click', function () {
+          lightbox.classList.remove('is-open');
+        });
+      }
+
+      setTimeout(revealAll, 1200);
+    })();
+  </script>
+</body>
+</html>
