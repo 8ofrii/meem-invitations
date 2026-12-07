@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Usama &amp; Toqa • أسامة و تقى 💍✨" />
   <meta property="og:description" content="The Wedding Edition • الخميس 31 ديسمبر 2026 (8:00 PM – 12:00 AM) • بيت ريحان — بنها" />
-  <meta property="og:image" content="https://meem-invitations.onrender.com/assets/images/polaroid-couple.jpg" />
+  <meta property="og:image" content="https://meem-invitations.onrender.com/clients/usama-toqa/photos/hero-arch.jpg" />
   <meta property="og:url" content="https://meem-invitations.onrender.com/clients/usama-toqa/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#1A1613" />
@@ -52,8 +52,20 @@
       min-height: 100dvh;
       font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
       color: var(--ink);
-      background: var(--paper);
+      background: #1B1714;
       position: relative;
+    }
+
+    /* Last Uploaded Photo as Soft Full-Page Editorial Background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -12px;
+      background: url('photos/cover-bg.jpg') center 42% / cover no-repeat;
+      filter: blur(4px) brightness(0.78) saturate(0.95);
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 0;
     }
 
     /* =====================================================================
@@ -85,14 +97,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 26%;
-      filter: grayscale(18%) contrast(1.04) brightness(0.68);
-      transform: scale(1.03);
+      object-position: center 44%;
+      filter: contrast(1.03) brightness(0.76);
+      transform: scale(1.05);
       animation: coverBreath 14s ease-in-out infinite alternate;
     }
     @keyframes coverBreath {
-      from { transform: scale(1.02); }
-      to { transform: scale(1.09); }
+      from { transform: scale(1.04); }
+      to { transform: scale(1.11); }
     }
 
     .cover-scrim {
@@ -241,11 +253,15 @@
        EDITORIAL MAGAZINE SHELL (FULL-BLEED PHOTOGRAPHY + CLEAN SPREADS)
        ===================================================================== */
     .mag-shell {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 600px;
       margin: 0 auto;
-      background: var(--paper);
-      box-shadow: 0 0 80px rgba(27, 23, 20, 0.08);
+      background: rgba(247, 243, 236, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 0 80px rgba(15, 11, 8, 0.36);
       min-height: 100dvh;
     }
 
@@ -270,7 +286,7 @@
     .hero-editorial {
       position: relative;
       width: 100%;
-      height: clamp(430px, 68dvh, 580px);
+      height: clamp(460px, 72dvh, 620px);
       overflow: hidden;
       background: #1B1714;
     }
@@ -278,13 +294,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: center 42%;
       display: block;
       animation: heroKenBurns 18s ease-in-out infinite alternate;
     }
     @keyframes heroKenBurns {
-      from { transform: scale(1) translate3d(0, 0, 0); }
-      to { transform: scale(1.08) translate3d(0, -1.5%, 0); }
+      from { transform: scale(1.04) translate3d(0, 0, 0); }
+      to { transform: scale(1.11) translate3d(0, -1.5%, 0); }
     }
     .hero-gradient {
       position: absolute;
@@ -550,7 +566,7 @@
        ===================================================================== */
     .gallery-spread {
       padding: 36px 22px;
-      background: var(--paper-warm);
+      background: rgba(239, 232, 220, 0.88);
       border-bottom: 1px solid var(--line);
       text-align: center;
     }
@@ -611,7 +627,7 @@
       background: #E8E0D4;
     }
     .photo-polaroid.wide-feature .photo-frame-inner {
-      aspect-ratio: 16 / 11;
+      aspect-ratio: 4 / 4.3;
     }
     .photo-frame-inner img {
       width: 100%;
@@ -718,7 +734,7 @@
     .venue-spread {
       padding: 36px 24px 40px;
       text-align: center;
-      background: var(--paper);
+      background: rgba(247, 243, 236, 0.9);
     }
 
     .venue-photo-card {
@@ -923,7 +939,7 @@
     <img
       class="cover-photo-bg"
       data-couple-slot="cover"
-      src="../../assets/images/editorial-couple.jpg"
+      src="photos/cover-bg.jpg"
       alt="Usama &amp; Toqa Cover Portrait"
     />
     <div class="cover-scrim"></div>
@@ -962,7 +978,7 @@
     <section class="hero-editorial">
       <img
         data-couple-slot="hero"
-        src="../../assets/images/polaroid-couple.jpg"
+        src="photos/hero-arch.jpg"
         alt="Usama &amp; Toqa Together"
         loading="eager"
       />
@@ -1040,7 +1056,7 @@
       <div class="couple-collage">
         <figure class="photo-polaroid wide-feature" data-lightbox-trigger>
           <div class="photo-frame-inner">
-            <img data-couple-slot="gallery1" src="../../assets/images/love-story-couple.jpg" alt="Usama &amp; Toqa Portrait 1" loading="lazy" />
+            <img data-couple-slot="gallery1" src="photos/moment-1-ring.jpg" style="object-position:center 38%;" alt="Usama &amp; Toqa Portrait 1" loading="lazy" />
           </div>
           <figcaption class="polaroid-cap">
             <span class="ar-cap">أجمل حكاية حب</span>
@@ -1050,7 +1066,7 @@
 
         <figure class="photo-polaroid" data-lightbox-trigger>
           <div class="photo-frame-inner">
-            <img data-couple-slot="gallery2" src="../../assets/images/editorial-couple.jpg" alt="Usama &amp; Toqa Portrait 2" loading="lazy" />
+            <img data-couple-slot="gallery2" src="photos/moment-2-night.jpg" style="object-position:center 22%;" alt="Usama &amp; Toqa Portrait 2" loading="lazy" />
           </div>
           <figcaption class="polaroid-cap">
             <span class="ar-cap">يداً بيد</span>
@@ -1060,7 +1076,7 @@
 
         <figure class="photo-polaroid" data-lightbox-trigger>
           <div class="photo-frame-inner">
-            <img data-couple-slot="gallery3" src="../../assets/images/polaroid-couple.jpg" alt="Usama &amp; Toqa Portrait 3" loading="lazy" />
+            <img data-couple-slot="gallery3" src="photos/moment-3-nile.jpg" style="object-position:center 18%;" alt="Usama &amp; Toqa Portrait 3" loading="lazy" />
           </div>
           <figcaption class="polaroid-cap">
             <span class="ar-cap">فرحتنا معاً</span>
