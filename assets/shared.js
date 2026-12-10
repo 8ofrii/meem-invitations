@@ -78,8 +78,8 @@
     if (parts[1]) brideInitial = parts[1].trim()[0];
   }
   if (customLang === 'en') {
-    groomInitial = groomInitial ? groomInitial.toUpperCase() : 'M';
-    brideInitial = brideInitial ? brideInitial.toUpperCase() : 'M';
+    if (groomInitial) groomInitial = groomInitial.toUpperCase();
+    if (brideInitial) brideInitial = brideInitial.toUpperCase();
   }
 
   /* ========================================================================

@@ -1018,7 +1018,7 @@
       <div class="gate-card">
         <div class="diamond-crest">
           <span class="diamond-ico" aria-hidden="true">◆</span>
-          <span class="mono-text" data-monogram>A&amp;R</span>
+          <span class="mono-text" data-i18n="monogram">A&amp;R</span>
         </div>
 
         <div class="gate-kicker" data-i18n="gateKicker">دعوة حفل زفاف</div>
@@ -1070,7 +1070,7 @@
       </header>
 
       <div class="card-inner">
-        <div class="top-crest" data-monogram>A&amp;R</div>
+        <div class="top-crest" data-i18n="monogram">A&amp;R</div>
 
         <p class="bismillah-line" data-i18n="bismillah">بسم الله الرحمن الرحيم</p>
 
@@ -1201,11 +1201,12 @@
     <img src="../../assets/images/el-masa-open-air-benha.jpg?v=2" alt="قاعة الماسة الأوبن إير — بنها" />
   </div>
 
-  <script src="../../assets/shared.js?_cb=20261207a"></script>
+  <script src="../../assets/shared.js?_cb=20261210a"></script>
   <script>
     (function () {
       var COPY = {
         ar: {
+          monogram: 'A&R',
           pageTitle: 'أحمد و رانيا — دعوة زفاف (25 ديسمبر 2026)',
           gateKicker: 'دعوة حفل زفاف',
           coupleNames: 'أحمد <span class="amp">و</span> رانيا',
@@ -1237,6 +1238,7 @@
           closingMsg: 'بحضوركم تكتمل فرحتنا وتزدان ليلتنا 🤍'
         },
         en: {
+          monogram: 'A&R',
           pageTitle: 'Ahmed & Rania — Wedding Invitation (25 Dec 2026)',
           gateKicker: 'Wedding Invitation',
           coupleNames: 'Ahmed <span class="amp">&amp;</span> Rania',
@@ -1324,6 +1326,9 @@
         });
       }
       applyLanguage(initialLang);
+      document.addEventListener('DOMContentLoaded', function () {
+        applyLanguage(currentLang);
+      });
 
       /* Audio Controls */
       var audio = document.getElementById('weddingAudio');
